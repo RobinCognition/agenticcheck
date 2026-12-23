@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: agentic-shop-checker
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.22.3
+      - key: NPM_CONFIG_INCLUDE
+        value: dev
+      - key: HOST
+        value: 0.0.0.0
+      - key: SAVE_SCAN_HISTORY
+        value: "false"
